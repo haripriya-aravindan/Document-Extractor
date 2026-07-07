@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics Dashboard</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+
+<body class="bg-cyan-800 min-h-screen">
+
+    <div class="max-w-7xl mx-auto p-8">
+
+        <!-- Heading -->
+        <h1 class="text-4xl font-bold text-center mb-8 text-white">
+             Analytics Dashboard
+        </h1>
+
+        <!-- Download Buttons -->
+        <div class="flex flex-wrap justify-center gap-4 mb-8">
+            <a href="/download/json"
+               class="bg-blue-800 text-white px-5 py-3 rounded-lg hover:bg-blue-700">
+                Download JSON
+            </a>
+
+            <a href="/download/csv"
+               class="bg-green-700 text-white px-5 py-3 rounded-lg hover:bg-green-700">
+                Download CSV
+            </a>
+
+            <a href="/download/excel"
+               class="bg-purple-700 text-white px-5 py-3 rounded-lg hover:bg-purple-700">
+                Download Excel
+            </a>
+        </div>
+
+        <!-- Metric Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+            <div class="bg-white rounded-xl shadow p-6">
+                <h2 class="text-gray-500 text-sm">Total Products</h2>
+                <p class="text-3xl font-bold mt-2">
+                    {{ metrics.total_products }}
+                </p>
+            </div>
+
+            <div class="bg-white rounded-xl shadow p-6">
+                <h2 class="text-gray-500 text-sm">Average Rating</h2>
+                <p class="text-3xl font-bold mt-2">
+                    {{ metrics.average_rating }}
+                </p>
+            </div>
+
+            <div class="bg-white rounded-xl shadow p-6">
+                <h2 class="text-gray-500 text-sm">Highest Price</h2>
+                <p class="text-3xl font-bold mt-2">
+                    ₹ {{ metrics.highest_price }}
+                </p>
+            </div>
+
+            <div class="bg-white rounded-xl shadow p-6">
+                <h2 class="text-gray-500 text-sm">Total Categories</h2>
+                <p class="text-3xl font-bold mt-2">
+                    {{ metrics.total_categories }}
+                </p>
+            </div>
+
+        </div>
+
+        <!-- Product Insights -->
+        <div class="mt-10 bg-white rounded-xl shadow p-6">
+            <h2 class="text-2xl font-bold mb-4">
+                Product Insights
+            </h2>
+
+            <p class="mb-3">
+                <strong>Highest Rated Product:</strong>
+                {{ metrics.highest_rated_product }}
+            </p>
+
+            <p class="mb-3">
+                <strong>Highest Rating:</strong>
+                {{ metrics.highest_rating }}
+            </p>
+
+            <p class="mb-3">
+                <strong>Most Reviewed Product:</strong>
+                {{ metrics.most_reviewed_product }}
+            </p>
+
+            <p>
+                <strong>Review Count:</strong>
+                {{ metrics.review_count }}
+            </p>
+        </div>
+
+        <!-- Top Categories -->
+        <div class="mt-10 bg-white rounded-xl shadow p-6">
+            <h2 class="text-2xl font-bold mb-4">
+                Top Categories
+            </h2>
+
+            <table class="w-full border-collapse">
+                <thead>
+                    <tr class="bg-gray-200">
+                        <th class="p-3 text-left">Category</th>
+                        <th class="p-3 text-left">Count</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for category, count in metrics.top_categories.items() %}
+                    <tr class="border-b">
+                        <td class="p-3">{{ category }}</td>
+                        <td class="p-3">{{ count }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Raw JSON -->
+        <div class="mt-10 bg-white rounded-xl shadow p-6">
+            <h2 class="text-2xl font-bold mb-4">
+                Raw Metrics JSON
+            </h2>
+
+            <pre class="bg-gray-100 p-4 rounded overflow-x-auto text-sm">
+             {{ metrics }}
+            </pre>
+        </div>
+
+    </div>
+
+</body>
+</html>
