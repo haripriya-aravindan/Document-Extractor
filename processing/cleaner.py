@@ -1,5 +1,8 @@
 import pandas as pd
 import re
+from logger import get_logger
+
+logger = get_logger(__name__)
 
 
 def clean_price(value):
@@ -58,6 +61,8 @@ def clean_text(text):
 
 
 def clean_dataset(df):
+    logger.info("Starting dataset cleaning")
+    logger.info("Original dataset shape: %s", df.shape)
     df = df.copy()
 
     # Remove fully empty rows
@@ -70,8 +75,7 @@ def clean_dataset(df):
     if "discounted_price" in df.columns:
         df["discounted_price"] = df["discounted_price"].apply(clean_price)
         
-    print("After cleaning prices:")
-    print(df["discounted_price"].head(6))
+    logger.debug("After cleaning prices: %s", df["discounted_price"].head(6).tolist())
 
     if "actual_price" in df.columns:
         df["actual_price"] = df["actual_price"].apply(clean_price)

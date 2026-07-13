@@ -1,5 +1,9 @@
+from logger import get_logger
+
+logger = get_logger(__name__)
 
 def generate_metrics(df):
+    logger.info("Generating dashboard metrics")
     metrics = {}
 
     # Total products
@@ -46,3 +50,57 @@ def generate_metrics(df):
         metrics["top_categories"] = ( df["category"].value_counts().head(5) .to_dict())
 
     return metrics
+
+
+def generate_chart_data(df):
+    charts = {}
+
+    # Rating Distribution
+    if "rating" in df.columns:
+        rating_counts = (
+            df["rating"]
+            .round(1)
+            .value_counts()
+            .sort_index()
+        )
+
+        charts["rating_chart"] = {
+            "labels": [str(x) for x in rating_counts.index],
+            "values": rating_counts.tolist()
+        }
+
+    # Top Categories
+    if "category" in df.columns:
+        top = df["category"].value_counts().head(10)
+
+        charts["category_chart"] = {
+            "labels": top.index.tolist(),
+            "values": top.values.tolist()
+        }
+
+    # Price Comparison
+    if "discounted_price" in df.columns:
+        top_price = (
+            df.nlargest(10, "discounted_price")
+            [["product_name", "discounted_price"]]
+        )
+
+        charts["price_chart"] = {
+            "labels": top_price["product_name"].tolist(),
+            "values": top_price["discounted_price"].tolist()
+        }
+
+    # Discount Distribution
+    if "discount_percentage" in df.columns:
+        discount = (
+            df["discount_percentage"]
+            .value_counts()
+            .sort_index()
+        )
+
+        charts["discount_chart"] = {
+            "labels": discount.index.astype(str).tolist(),
+            "values": discount.values.tolist()
+        }
+
+    return charts
