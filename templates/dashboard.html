@@ -267,32 +267,6 @@ Business Insights
 
        
 
-
-        <!-- Top Categories -->
-        <div class="mt-10 bg-white rounded-xl shadow p-6">
-            <h2 class="text-2xl font-bold mb-4">
-                Top Categories
-            </h2>
-
-            <table class="w-full border-collapse">
-                <thead>
-                    <tr class="bg-slate-200">
-                        <th class="p-3 text-left">Category</th>
-                        <th class="p-3 text-left">Count</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-                    {% for category, count in metrics.top_categories.items() %}
-                    <tr class="border-b hover:bg-slate-50">
-                        <td class="p-3">{{ category }}</td>
-                        <td class="p-3">{{ count }}</td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-        </div>
-
        
 <script>
 
